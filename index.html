@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Deep Learning Lab</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body data-page="dashboard">
+    <header class="hero">
+      <nav class="nav">
+        <a class="brand" href="#">
+          <span class="brand-mark">DL</span>
+          <span>Deep Learning Lab</span>
+        </a>
+        <div class="nav-links">
+          <a class="active" href="#dashboard" data-page-link="dashboard">Dashboard</a>
+          <a href="#mlp" data-page-link="mlp">MLP</a>
+          <a href="#cnn" data-page-link="cnn">CNN</a>
+          <a href="#seq" data-page-link="seq">Séquences</a>
+        </div>
+      </nav>
+
+      <section class="hero-content">
+        <p class="eyebrow">Interface interactive PyTorch</p>
+        <h1>Visualisation expérimentale des modèles de deep learning</h1>
+        <p class="subtitle">
+          Explore les performances des modèles MLP, CNN, RNN, LSTM, GRU et Seq2Seq à partir
+          des métriques générées automatiquement par le projet.
+        </p>
+        <div class="hero-actions">
+          <button class="button primary" type="button" data-page-link="dashboard">Voir le dashboard</button>
+          <button class="button secondary" type="button" data-page-link="mlp">Comparer les modèles</button>
+          <button class="button ghost" id="refresh-button" type="button">Recharger les métriques</button>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section id="dashboard" class="section dashboard page active">
+        <div class="section-heading">
+          <p class="eyebrow">Dashboard</p>
+          <h2>Résumé global du projet</h2>
+          <p>Les cartes ci-dessous se mettent à jour automatiquement à partir des fichiers JSON.</p>
+        </div>
+        <div class="summary-grid" id="global-summary"></div>
+      </section>
+
+      <section class="section overview">
+        <article class="story-card" data-page-link="mlp">
+          <span class="card-icon">01</span>
+          <h3>MLP tabulaire</h3>
+          <p>Le MLP apprend des interactions non linéaires entre variables physico-chimiques du dataset Wine Quality.</p>
+        </article>
+        <article class="story-card" data-page-link="cnn">
+          <span class="card-icon">02</span>
+          <h3>CNN image</h3>
+          <p>Le CNN exploite la localité spatiale, le partage des poids, le pooling et les cartes de caractéristiques.</p>
+        </article>
+        <article class="story-card" data-page-link="seq">
+          <span class="card-icon">03</span>
+          <h3>Modèles séquentiels</h3>
+          <p>Les RNN, LSTM, GRU et Seq2Seq modélisent la dépendance entre tokens et la traduction simplifiée.</p>
+        </article>
+      </section>
+
+      <section id="mlp" class="section panel page">
+        <div class="section-top">
+          <div class="section-heading">
+            <p class="eyebrow">Partie I</p>
+            <h2>MLP sur Wine Quality</h2>
+            <p>Filtre les expériences par architecture et trie les résultats selon la métrique souhaitée.</p>
+          </div>
+          <div class="controls">
+            <label>
+              Architecture
+              <select id="mlp-architecture-filter">
+                <option value="all">Toutes</option>
+                <option value="sequential">Sequential</option>
+                <option value="custom">Classe personnalisée</option>
+              </select>
+            </label>
+            <label>
+              Trier par
+              <select id="mlp-sort">
+                <option value="f1">F1-score</option>
+                <option value="accuracy">Accuracy</option>
+                <option value="precision">Precision</option>
+                <option value="recall">Recall</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="metrics-grid" id="mlp-summary"></div>
+        <div class="chart-card">
+          <h3>Comparaison F1-score</h3>
+          <div class="bar-chart" id="mlp-bars"></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Architecture</th>
+                <th>Initialisation</th>
+                <th>Accuracy</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>F1-score</th>
+              </tr>
+            </thead>
+            <tbody id="mlp-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="cnn" class="section panel page">
+        <div class="section-top">
+          <div class="section-heading">
+            <p class="eyebrow">Partie II</p>
+            <h2>CNN sur CIFAR-10</h2>
+            <p>Clique sur un modèle pour afficher son détail et visualiser ses scores.</p>
+          </div>
+          <div class="controls">
+            <label>
+              Métrique affichée
+              <select id="cnn-metric">
+                <option value="accuracy">Accuracy</option>
+                <option value="f1">F1-score</option>
+                <option value="precision">Precision</option>
+                <option value="recall">Recall</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="metrics-grid" id="cnn-summary"></div>
+        <div class="model-cards" id="cnn-model-cards"></div>
+        <div class="detail-card" id="cnn-detail"></div>
+        <figure class="feature-figure">
+          <img src="results/figures/cnn_feature_maps.png" alt="Cartes de caractéristiques CNN" />
+          <figcaption>Cartes de caractéristiques extraites d'une couche convolutionnelle.</figcaption>
+        </figure>
+      </section>
+
+      <section id="seq" class="section panel page">
+        <div class="section-top">
+          <div class="section-heading">
+            <p class="eyebrow">Partie III</p>
+            <h2>RNN, LSTM, GRU et Seq2Seq</h2>
+            <p>Compare les modèles de langage et explore les traductions générées par le Seq2Seq.</p>
+          </div>
+          <div class="controls">
+            <label>
+              Exemple de traduction
+              <select id="translation-select"></select>
+            </label>
+          </div>
+        </div>
+        <div class="split">
+          <div>
+            <h3>Perplexité des modèles</h3>
+            <div class="bar-chart compact" id="language-bars"></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Modèle</th>
+                    <th>Loss finale</th>
+                    <th>Perplexité</th>
+                  </tr>
+                </thead>
+                <tbody id="language-table"></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h3>Décodage interactif</h3>
+            <div class="translation-focus" id="translation-focus"></div>
+            <div class="translation-list" id="translation-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section data-links">
+        <div class="section-heading">
+          <p class="eyebrow">Navigation</p>
+          <h2>Explorer les résultats dans l'interface</h2>
+        </div>
+        <div class="links-grid app-actions">
+          <button type="button" data-page-link="dashboard">Résumé global</button>
+          <button type="button" data-page-link="mlp">Expériences MLP</button>
+          <button type="button" data-page-link="cnn">Expériences CNN</button>
+          <button type="button" data-page-link="seq">Traductions Seq2Seq</button>
+          <button type="button" id="bottom-refresh-button">Recharger les métriques</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Deep Learning Lab - Interface locale de visualisation expérimentale.</p>
+    </footer>
+
+    <script src="assets/app.js"></script>
+  </body>
+</html>
