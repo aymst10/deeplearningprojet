@@ -7,6 +7,7 @@ venv/
 env/
 
 data/cifar-10-batches-py/
+data/FashionMNIST/
 data/*.tar.gz
 data/*.zip
 
